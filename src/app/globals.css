@@ -1,0 +1,42 @@
+/*
+ * Only the tokens Reflections actually reads, plus a minimal reset. The
+ * project it was carved out of defines a much larger scale and four colour
+ * themes; none of the rest is referenced here, and copying it would leave
+ * dead variables behind.
+ */
+
+:root {
+  --font-display: var(--font-sans), system-ui, -apple-system, sans-serif;
+
+  --ui-radius-xs: 4px;
+  --ui-radius-sm: 6px;
+  --ui-radius-round: 9999px;
+
+  --ui-type-body-sm: 13px;
+  --ui-type-body: 14px;
+  --ui-type-subtitle: 16px;
+  --ui-type-title-sm: 18px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-display);
+  background: #ffffff;
+  color: #111111;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
