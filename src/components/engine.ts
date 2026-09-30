@@ -1,15 +1,16 @@
-import { DEFAULT_SETTINGS, type Settings } from "./settings";
+import { DEFAULT_APPEARANCE, DEFAULT_SETTINGS, PALETTES, type Settings } from "./settings";
 
 /*
- * Reflections renderer.
+ * CHNG Camera renderer.
  *
  * Each frame is downsampled onto a coarse grid and compared to the previous
  * frame's luminance. Cells whose luminance moved by more than the sensitivity
- * threshold get one small black dot on white; everything else is left to the
- * fade. The dot is nudged off its cell centre along the local flow direction,
- * which follows the image contour (perpendicular to the luminance gradient)
- * and is bent by a drifting noise field. That displacement is what keeps the
- * stipple organic instead of a mechanical grid.
+ * threshold get one small dot of ink on the paper (black on white, or white on
+ * black in dark mode); everything else is left to the fade. The dot is
+ * nudged off its cell centre along the local flow direction, which follows the
+ * image contour (perpendicular to the luminance gradient) and is bent by a
+ * drifting noise field. That displacement is what keeps the stipple organic
+ * instead of a mechanical grid.
  *
  * Cost control: dots are quantized into a small number of alpha buckets and
  * accumulated into one Path2D each, so a frame costs ~ALPHA_BUCKETS fill
@@ -110,9 +111,13 @@ for (let b = 0; b < 256; b++) {
 
 export type Source = { el: HTMLVideoElement; mirror: boolean } | null;
 
+export type Palette = { paper: readonly [number, number, number]; ink: string };
+
 export type Renderer = {
   setSource: (source: Source) => void;
   setSettings: (settings: Settings) => void;
+  /* Repaints the canvas in the new paper, since old ink would not fade into it. */
+  setPalette: (palette: Palette) => void;
   resize: () => void;
   clear: () => void;
   start: () => void;
@@ -147,6 +152,8 @@ export function createRenderer(canvas: HTMLCanvasElement): Renderer {
   }
 
   let settings: Settings = DEFAULT_SETTINGS;
+  let palette: Palette = PALETTES[DEFAULT_APPEARANCE];
+  let paperFill = `rgb(${palette.paper.join(", ")})`;
   let source: Source = null;
   let raf = 0;
   let running = false;
@@ -200,7 +207,7 @@ export function createRenderer(canvas: HTMLCanvasElement): Renderer {
 
   function clear() {
     ctx.globalAlpha = 1;
-    ctx.fillStyle = "#ffffff";
+    ctx.fillStyle = paperFill;
     ctx.fillRect(0, 0, cssW, cssH);
     hasPrev = false;
   }
@@ -248,7 +255,8 @@ export function createRenderer(canvas: HTMLCanvasElement): Renderer {
     buildTurbTables(turbAmount);
 
     ctx.globalAlpha = 1;
-    ctx.fillStyle = `rgba(255, 255, 255, ${fade})`;
+    const [pr, pg, pb] = palette.paper;
+    ctx.fillStyle = `rgba(${pr}, ${pg}, ${pb}, ${fade})`;
     ctx.fillRect(0, 0, cssW, cssH);
 
     drawSample(src.el, src.mirror);
@@ -341,7 +349,7 @@ export function createRenderer(canvas: HTMLCanvasElement): Renderer {
       }
     }
 
-    ctx.fillStyle = "#000000";
+    ctx.fillStyle = palette.ink;
     for (let b = 0; b < ALPHA_BUCKETS; b++) {
       ctx.globalAlpha = Math.min(1, (b + 0.5) / ALPHA_BUCKETS);
       ctx.fill(paths[b]);
@@ -363,6 +371,11 @@ export function createRenderer(canvas: HTMLCanvasElement): Renderer {
     },
     setSettings(next) {
       settings = next;
+    },
+    setPalette(next) {
+      palette = next;
+      paperFill = `rgb(${next.paper.join(", ")})`;
+      clear();
     },
     resize,
     clear,

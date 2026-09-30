@@ -5,7 +5,7 @@ import { useCallback, useRef, useState } from "react";
 /*
  * Custom slider rather than <input type="range">, so the track, fill, and thumb
  * can be styled without adding element rules to globals.css. Interaction states
- * live in the scoped stylesheet in Reflections.tsx (.rfx-slider*).
+ * live in the scoped stylesheet in ChngCamera.tsx (.chng-slider*).
  */
 export default function Slider({
   label,
@@ -39,20 +39,20 @@ export default function Slider({
   const percent = Math.round(value * 100);
 
   return (
-    <div className="rfx-slider" data-dragging={dragging ? "true" : "false"}>
+    <div className="chng-slider" data-dragging={dragging ? "true" : "false"}>
       <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 10 }}>
         <span style={{ fontSize: "var(--ui-type-subtitle)", fontWeight: 700, letterSpacing: "-0.01em" }}>{label}</span>
-        <span className="rfx-slider-value">{percent}%</span>
+        <span className="chng-slider-value">{percent}%</span>
       </div>
 
-      <div className="rfx-slider-hints">
+      <div className="chng-slider-hints">
         <span>{low}</span>
         <span>{high}</span>
       </div>
 
       <div
         ref={trackRef}
-        className="rfx-slider-hit"
+        className="chng-slider-hit"
         role="slider"
         tabIndex={0}
         aria-label={label}
@@ -90,10 +90,10 @@ export default function Slider({
           }
         }}
       >
-        <div className="rfx-slider-track">
-          <div className="rfx-slider-fill" style={{ width: `${percent}%` }} />
+        <div className="chng-slider-track">
+          <div className="chng-slider-fill" style={{ width: `${percent}%` }} />
         </div>
-        <div className="rfx-slider-thumb" style={{ left: `${percent}%` }} />
+        <div className="chng-slider-thumb" style={{ left: `${percent}%` }} />
       </div>
     </div>
   );

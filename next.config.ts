@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 /**
- * Reflections reads the camera, so it needs `camera=(self)` in the
+ * CHNG Camera reads the camera, so it needs `camera=(self)` in the
  * Permissions-Policy header — without it the browser blocks
  * getUserMedia before the page can ask. The rest is the same baseline the
  * project was carved out of.

@@ -1,5 +1,5 @@
-import Reflections from "@/components/Reflections";
+import ChngCamera from "@/components/ChngCamera";
 
 export default function Page() {
-  return <Reflections />;
+  return <ChngCamera />;
 }
