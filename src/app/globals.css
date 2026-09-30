@@ -1,5 +1,5 @@
 /*
- * Only the tokens CHNG Camera actually reads, plus a minimal reset. The
+ * Only the tokens CHNG Cam actually reads, plus a minimal reset. The
  * project it was carved out of defines a much larger scale and four colour
  * themes; none of the rest is referenced here, and copying it would leave
  * dead variables behind.

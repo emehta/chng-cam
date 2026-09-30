@@ -378,7 +378,7 @@ const aboutParagraph: CSSProperties = {
   color: "var(--chng-body)",
 };
 
-export default function ChngCamera() {
+export default function ChngCam() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -570,7 +570,7 @@ export default function ChngCamera() {
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
-      link.download = `chng-camera.${type.includes("mp4") ? "mp4" : "webm"}`;
+      link.download = `chng-cam.${type.includes("mp4") ? "mp4" : "webm"}`;
       link.click();
       URL.revokeObjectURL(url);
       recorderRef.current = null;

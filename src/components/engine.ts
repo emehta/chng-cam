@@ -1,7 +1,7 @@
 import { DEFAULT_APPEARANCE, DEFAULT_SETTINGS, PALETTES, type Settings } from "./settings";
 
 /*
- * CHNG Camera renderer.
+ * CHNG Cam renderer.
  *
  * Each frame is downsampled onto a coarse grid and compared to the previous
  * frame's luminance. Cells whose luminance moved by more than the sensitivity

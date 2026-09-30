@@ -5,7 +5,7 @@ import { useCallback, useRef, useState } from "react";
 /*
  * Custom slider rather than <input type="range">, so the track, fill, and thumb
  * can be styled without adding element rules to globals.css. Interaction states
- * live in the scoped stylesheet in ChngCamera.tsx (.chng-slider*).
+ * live in the scoped stylesheet in ChngCam.tsx (.chng-slider*).
  */
 export default function Slider({
   label,

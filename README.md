@@ -1,4 +1,4 @@
-# CHNG Camera
+# CHNG Cam
 
 The camera that only captures change. It records movement rather than
 scenes: only what changes between frames is drawn.
@@ -66,12 +66,12 @@ fine dots, and more turbulence.
 | `src/app/page.tsx` | The only route; renders the component |
 | `src/app/layout.tsx` | Document shell, font, metadata |
 | `src/app/globals.css` | The handful of design tokens the UI reads, plus a reset |
-| `src/components/ChngCamera.tsx` | The whole UI: camera, video, recording, About card, settings |
+| `src/components/ChngCam.tsx` | The whole UI: camera, video, recording, About card, settings |
 | `src/components/engine.ts` | Frame differencing, flow displacement, drawing |
 | `src/components/settings.ts` | Setting definitions, defaults, light and dark, `localStorage` |
 | `src/components/Slider.tsx` | The slider control the settings panel is built from |
 
-Component styles live in a `STYLES` constant inside `ChngCamera.tsx` rather
+Component styles live in a `STYLES` constant inside `ChngCam.tsx` rather
 than in `globals.css`: hover, press, and focus states need pseudo-elements
 that inline styles cannot express, and keeping them next to the markup is the
 convention this was carved out of.
@@ -92,9 +92,9 @@ calls rather than one per cell.
 
 ## Where it came from
 
-CHNG Camera began inside [emehta/personal-hub](https://github.com/emehta/personal-hub),
-where it still runs at `/projects/chng-camera` (the old `/projects/reflections`
-redirects there). The files in `src/components` are copied from it unchanged;
+CHNG Cam began inside [emehta/personal-hub](https://github.com/emehta/personal-hub),
+where it still runs at `/projects/chng-cam` (the old `/projects/reflections` and
+`/projects/chng-camera` redirect there). The files in `src/components` are copied from it unchanged;
 two things differ:
 
 - The title returns to the start screen in both, but the layout here carries
@@ -105,7 +105,7 @@ two things differ:
 
 `package.json` pins `eslint-plugin-react-hooks` to 7.0.1 via `overrides`,
 which is what the parent resolves. A fresh install otherwise picks up 7.1.1,
-whose newer rules flag three pre-existing patterns in `ChngCamera.tsx`: a ref
+whose newer rules flag three pre-existing patterns in `ChngCam.tsx`: a ref
 assigned during render, and `setState` inside a mount effect in two places.
 Both effects are deliberate: settings are read from `localStorage` after
 mount so the server and client render the same markup, and the renderer

@@ -1,4 +1,4 @@
-export const APP_NAME = "CHNG Camera";
+export const APP_NAME = "CHNG Cam";
 
 export type Settings = {
   trail: number;
@@ -35,6 +35,7 @@ export const SLIDERS: ReadonlyArray<{ key: SettingKey; label: string; low: strin
   { key: "turbulence", label: "Flow Turbulence", low: "Smooth", high: "Turbulent" },
 ];
 
+// The storage keys keep the name the app had when they were first written, so saved settings survive renames.
 const STORAGE_KEY = "chng-camera:settings";
 
 export function loadSettings(): Settings {

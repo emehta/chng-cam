@@ -1,5 +1,5 @@
-import ChngCamera from "@/components/ChngCamera";
+import ChngCam from "@/components/ChngCam";
 
 export default function Page() {
-  return <ChngCamera />;
+  return <ChngCam />;
 }
